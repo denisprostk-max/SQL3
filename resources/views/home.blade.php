@@ -10,7 +10,7 @@
     </p>
 
     <div class="dashboard-grid">
-        <a href="{{ route('equipments.index') }}" class="dashboard-card">
+        <a href="{{ route('assets.index') }}" class="dashboard-card">
             <div class="dashboard-card__title">Оборудование</div>
             <div class="dashboard-card__count">{{ $equipmentCount }}</div>
             <div class="dashboard-card__desc">
@@ -18,7 +18,7 @@
             </div>
         </a>
 
-        <a href="{{ route('softwares.index') }}" class="dashboard-card">
+        <a href="{{ route('assets.index') }}" class="dashboard-card">
             <div class="dashboard-card__title">ПО</div>
             <div class="dashboard-card__count">{{ $softwareCount }}</div>
             <div class="dashboard-card__desc">
@@ -26,7 +26,7 @@
             </div>
         </a>
 
-        <a href="{{ route('office-devices.index') }}" class="dashboard-card">
+        <a href="{{ route('assets.index') }}" class="dashboard-card">
             <div class="dashboard-card__title">Оргтехника</div>
             <div class="dashboard-card__count">{{ $officeDeviceCount }}</div>
             <div class="dashboard-card__desc">

@@ -7,7 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Equipment extends Model
+
 {
+    public const TYPES = [
+        'software' => 'ПО',
+        'equipment' => 'Оборудование',
+        'office' => 'Орг. техника',
+    ];
+
     protected $table = 'equipments';
 
     protected $fillable = [

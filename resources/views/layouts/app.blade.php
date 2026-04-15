@@ -191,8 +191,47 @@
         .muted {
             color: #6b7280;
         }
+        .type-switch {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .type-switch label {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background: #f3f4f6;
+            cursor: pointer;
+            font-weight: 600;
+            user-select: none;
+            transition: 0.2s;
+        }
+
+        .type-switch input {
+            display: none;
+        }
+
+        .type-switch label.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .type-fields {
+            display: none;
+            margin-top: 24px;
+        }
+
+        .type-fields.active {
+            display: block;
+        }
     </style>
 </head>
+
+@stack('scripts')
+
 <body>
 <div class="container">
     @if(session('success'))
@@ -203,9 +242,7 @@
 
         <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap: wrap;">
             <a href="{{ route('home') }}" class="btn">Главная</a>
-            <a href="{{ route('equipments.index') }}" class="btn btn-secondary">Оборудование</a>
-            <a href="{{ route('softwares.index') }}" class="btn btn-secondary">ПО</a>
-            <a href="{{ route('office-devices.index') }}" class="btn btn-secondary">Оргтехника</a>
+            <a href="{{ route('assets.index') }}" class="btn btn-secondary">Графы</a>
             <a href="{{ route('rooms.index') }}" class="btn btn-secondary">Кабинеты</a>
             <a href="{{ route('people.index') }}" class="btn btn-secondary">Сотрудники</a>
         </div>

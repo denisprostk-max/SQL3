@@ -1,6 +1,32 @@
+@php
+    $selectedType = old('type', $equipment->type ?? 'equipment');
+@endphp
+
+<div class="form-group" style="text-align: center; margin-bottom: 28px;">
+    <label style="display:block; margin-bottom:12px;">Тип</label>
+
+    <div class="type-switch" style="justify-content: center;">
+        @foreach(\App\Models\Equipment::TYPES as $key => $label)
+            <label class="{{ $selectedType === $key ? 'active' : '' }}">
+                <input
+                    type="radio"
+                    name="type"
+                    value="{{ $key }}"
+                    {{ $selectedType === $key ? 'checked' : '' }}
+                >
+                {{ $label }}
+            </label>
+        @endforeach
+    </div>
+
+    @error('type')
+    <div class="error">{{ $message }}</div>
+    @enderror
+</div>
+
 <div class="grid">
     <div class="form-group">
-        <label for="name">Наименование *</label>
+        <label for="name">Наименование</label>
         <input type="text" id="name" name="name" value="{{ old('name', $equipment->name ?? '') }}">
         @error('name') <div class="error">{{ $message }}</div> @enderror
     </div>
@@ -32,7 +58,7 @@
     </div>
 
     <div class="form-group">
-        <label for="inventory_number">Инвентарный номер *</label>
+        <label for="inventory_number">Инвентарный номер</label>
         <input type="text" id="inventory_number" name="inventory_number" value="{{ old('inventory_number', $equipment->inventory_number ?? '') }}">
         @error('inventory_number') <div class="error">{{ $message }}</div> @enderror
     </div>
@@ -77,6 +103,26 @@
     </div>
 
     <div class="form-group">
+        <label for="technical_state_id">Техническое состояние</label>
+        <select id="technical_state_id" name="technical_state_id">
+            <option value="">-- выбрать --</option>
+            @foreach($technicalStates as $state)
+                <option value="{{ $state->id }}"
+                    @selected(old('technical_state_id', $equipment->technical_state_id ?? '') == $state->id)>
+                    {{ $state->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('technical_state_id') <div class="error">{{ $message }}</div> @enderror
+    </div>
+
+    <div class="form-group">
+        <label for="inventory_number">Конкурс</label>
+        <input type="text" id="inventory_number" name="inventory_number" value="{{ old('inventory_number', $equipment->inventory_number ?? '') }}">
+        @error('inventory_number') <div class="error">{{ $message }}</div> @enderror
+    </div>
+
+    <div class="form-group">
         <label for="building_filter">Корпус</label>
         <select id="building_filter">
             <option value="">-- выбрать корпус --</option>
@@ -106,21 +152,8 @@
             <a href="{{ route('rooms.create') }}" class="btn btn-secondary">Добавить кабинет</a>
         </div>
     </div>
-
-    <div class="form-group">
-        <label for="technical_state_id">Техническое состояние</label>
-        <select id="technical_state_id" name="technical_state_id">
-            <option value="">-- выбрать --</option>
-            @foreach($technicalStates as $state)
-                <option value="{{ $state->id }}"
-                    @selected(old('technical_state_id', $equipment->technical_state_id ?? '') == $state->id)>
-                    {{ $state->name }}
-                </option>
-            @endforeach
-        </select>
-        @error('technical_state_id') <div class="error">{{ $message }}</div> @enderror
-    </div>
 </div>
+
 
 <div class="form-group">
     <label for="specification">Характеристика</label>
@@ -179,5 +212,20 @@
 
         buildingSelect.addEventListener('change', filterRooms);
         filterRooms();
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const inputs = document.querySelectorAll('.type-switch input[name="type"]');
+
+        inputs.forEach(input => {
+            input.addEventListener('change', () => {
+                document.querySelectorAll('.type-switch label')
+                    .forEach(label => label.classList.remove('active'));
+
+                input.closest('label').classList.add('active');
+            });
+        });
     });
 </script>
