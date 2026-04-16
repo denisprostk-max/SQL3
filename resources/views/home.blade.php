@@ -1,0 +1,32 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="topbar">
+        <h1>Система учета</h1>
+    </div>
+
+    <p class="muted" style="margin-bottom: 24px;">
+        Выберите нужный раздел системы учёта.
+    </p>
+
+    <div class="dashboard-grid">
+        <a href="{{ route('assets.index', ['type' => 'equipment']) }}" class="dashboard-card">
+            <div class="dashboard-card__title">Оборудование</div>
+            <div class="dashboard-card__count">{{ $equipmentCount }}</div>
+            <div class="dashboard-card__desc">Учёт оборудования</div>
+        </a>
+
+        <a href="{{ route('assets.index', ['type' => 'software']) }}" class="dashboard-card">
+            <div class="dashboard-card__title">ПО</div>
+            <div class="dashboard-card__count">{{ $softwareCount }}</div>
+            <div class="dashboard-card__desc">Учёт программного обеспечения</div>
+        </a>
+
+        <a href="{{ route('assets.index', ['type' => 'office_device']) }}" class="dashboard-card">
+            <div class="dashboard-card__title">Оргтехника</div>
+            <div class="dashboard-card__count">{{ $officeCount }}</div>
+            <div class="dashboard-card__desc">Учёт офисной техники</div>
+        </a>
+
+    </div>
+@endsection
