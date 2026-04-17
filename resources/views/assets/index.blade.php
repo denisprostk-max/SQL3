@@ -65,25 +65,51 @@
     <div style="margin-top:20px;">
         @if ($assets->hasPages())
             <div class="custom-pagination">
+
+                {{-- Назад --}}
                 @if ($assets->onFirstPage())
                     <span class="page-link disabled">←</span>
                 @else
                     <a class="page-link" href="{{ $assets->previousPageUrl() }}">←</a>
                 @endif
 
-                @foreach ($assets->getUrlRange(1, $assets->lastPage()) as $page => $url)
-                    @if ($page == $assets->currentPage())
-                        <span class="page-link active">{{ $page }}</span>
-                    @else
-                        <a class="page-link" href="{{ $url }}">{{ $page }}</a>
-                    @endif
-                @endforeach
+                {{-- Первая страница --}}
+                <a class="page-link {{ $assets->currentPage() == 1 ? 'active' : '' }}"
+                   href="{{ $assets->url(1) }}">1</a>
 
+                {{-- ... если далеко --}}
+                @if ($assets->currentPage() > 4)
+                    <span class="page-link disabled">...</span>
+                @endif
+
+                {{-- Окно вокруг текущей --}}
+                @for ($i = max(2, $assets->currentPage() - 2); $i <= min($assets->lastPage() - 1, $assets->currentPage() + 2); $i++)
+                    <a class="page-link {{ $assets->currentPage() == $i ? 'active' : '' }}"
+                       href="{{ $assets->url($i) }}">
+                        {{ $i }}
+                    </a>
+                @endfor
+
+                {{-- ... если далеко --}}
+                @if ($assets->currentPage() < $assets->lastPage() - 3)
+                    <span class="page-link disabled">...</span>
+                @endif
+
+                {{-- Последняя страница --}}
+                @if ($assets->lastPage() > 1)
+                    <a class="page-link {{ $assets->currentPage() == $assets->lastPage() ? 'active' : '' }}"
+                       href="{{ $assets->url($assets->lastPage()) }}">
+                        {{ $assets->lastPage() }}
+                    </a>
+                @endif
+
+                {{-- Вперёд --}}
                 @if ($assets->hasMorePages())
                     <a class="page-link" href="{{ $assets->nextPageUrl() }}">→</a>
                 @else
                     <span class="page-link disabled">→</span>
                 @endif
+
             </div>
         @endif
     </div>

@@ -6,9 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Asset extends Model
+class Asset extends Model implements HasMedia
 {
+
+    use InteractsWithMedia;
     public const TYPES = [
         'equipment' => 'Оборудование',
         'software' => 'ПО',
@@ -67,5 +71,11 @@ class Asset extends Model
     public function photos(): HasMany
     {
         return $this->hasMany(AssetPhoto::class);
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('photos')
+            ->useDisk('public');
     }
 }

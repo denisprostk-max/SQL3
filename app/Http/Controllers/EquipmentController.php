@@ -79,12 +79,13 @@ class EquipmentController extends Controller
             foreach ($request->file('photos') as $index => $photo) {
                 $path = $photo->store('equipments', 'public');
 
-                $equipment->photos()->create([
-                    'file_path' => $path,
-                    'file_name' => $photo->getClientOriginalName(),
-                    'mime_type' => $photo->getMimeType(),
-                    'is_main' => $index === 0,
-                ]);
+                if ($request->hasFile('photos')) {
+                    foreach ($request->file('photos') as $photo) {
+                        $asset
+                            ->addMedia($photo)
+                            ->toMediaCollection('photos');
+                    }
+                }
             }
         }
 
@@ -146,12 +147,13 @@ class EquipmentController extends Controller
             foreach ($request->file('photos') as $index => $photo) {
                 $path = $photo->store('equipments', 'public');
 
-                $equipment->photos()->create([
-                    'file_path' => $path,
-                    'file_name' => $photo->getClientOriginalName(),
-                    'mime_type' => $photo->getMimeType(),
-                    'is_main' => !$hasMain && $index === 0,
-                ]);
+                if ($request->hasFile('photos')) {
+                    foreach ($request->file('photos') as $photo) {
+                        $asset
+                            ->addMedia($photo)
+                            ->toMediaCollection('photos');
+                    }
+                }
             }
         }
 

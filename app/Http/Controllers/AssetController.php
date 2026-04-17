@@ -37,7 +37,7 @@ class AssetController extends Controller
                 });
             })
             ->latest()
-            ->paginate(12)
+            ->paginate(20)
             ->withQueryString();
 
         return view('assets.index', [
